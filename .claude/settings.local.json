@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"d:\\\\My Work\\\\Applicode\\\\2025\\\\December\\\\torre-sever\\\\themes\\\\hello-elementor-child\" -name \"*.php\" -exec grep -l \"wp_localize_script.*core.js\\\\|weddingAjax.*sgae\" {} \\\\;)"
+    ]
+  }
+}
