@@ -34,12 +34,12 @@ function handle_download_wedding_menu_pdf() {
     // Get menu summary HTML
     $menu_html = wedding_get_menu_summary_html( $post_id );
 
-    // Background Image Base64 (Using 55KB WebP for efficiency)
-    $bg_path = get_template_directory() . '/assets/images/IMATGE-PAGINA-INICIAL.webp';
+    // Background Image Base64 (Using PNG for maximum DOMPDF compatibility)
+    $bg_path = get_stylesheet_directory() . '/assets/images/IMATGE-PAGINA-INICIAL.png';
     $bg_base64 = '';
     if ( file_exists($bg_path) ) {
         $bg_data = file_get_contents($bg_path);
-        $bg_base64 = 'data:image/webp;base64,' . base64_encode($bg_data);
+        $bg_base64 = 'data:image/png;base64,' . base64_encode($bg_data);
     }
 
     // Get couple name for filename
@@ -367,7 +367,7 @@ function wedding_get_menu_summary_html( $post_id ) {
     
     // Resolve local path for cover photo or fallback
     $cover_photo_path = '';
-    $default_cover = get_template_directory() . '/assets/images/pdf-cover.jpg';
+    $default_cover = get_stylesheet_directory() . '/assets/images/pdf-cover.jpg';
 
     if ( ! empty($photo_url) ) {
         $upload_dir = wp_upload_dir();
